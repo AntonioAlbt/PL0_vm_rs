@@ -1,17 +1,17 @@
 [package]
 name = "pl0_vm_rs"
-version = "1.5.0"
+version = "1.6.0"
 edition = "2021"
 
 [dependencies]
-num_enum = "0.7.5"
-rust-i18n = "3.1.5"
+num_enum = "0.7.6"
+rust-i18n = "4.2.4"
 sys-locale = "0.3.2"
 thiserror = "2.0.21"
 
 [dev-dependencies]
 criterion = "0.8.2"
-libtest-mimic = "0.8"
+libtest-mimic = "0.8.2"
 
 [[bench]]
 name = "vm"
