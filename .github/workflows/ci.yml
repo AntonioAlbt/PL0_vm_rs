@@ -1,4 +1,4 @@
-name: Rust
+name: CI
 
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: E2E tests (debug)
       run: cargo test --verbose --test e2e
     - name: E2E tests (release)
@@ -22,7 +22,7 @@ jobs:
     - name: Build
       run: cargo build --release --verbose
     - name: Upload build artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pl0_vm_rs-linux-x86_64
         path: target/release/pl0_vm_rs
