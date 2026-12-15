@@ -4,9 +4,10 @@ use std::io::{BufRead, Write, stderr, stdin};
 use std::marker::PhantomData;
 use rust_i18n::t;
 
-fn error(msg: &str) {
-    stderr().write(msg.as_bytes()).expect("Could not write to stderr");
-    stderr().write("\n".as_bytes()).expect("Could not write to stderr");
+/// prints an error message to stderr and returns `false`, so that `return error(...)` signals failure
+fn error(msg: &str) -> bool {
+    let _ = writeln!(stderr(), "{msg}");
+    false
 }
 
 const ARG_SIZE: usize = 2;
@@ -101,7 +102,7 @@ macro_rules! impl_word {
             }
 
             fn invert(self) -> Self {
-                -self
+                self.wrapping_neg()
             }
         }
     };
@@ -112,13 +113,15 @@ impl_word!(i32, 4);
 impl_word!(i64, 8);
 
 pub trait Vm {
-    fn execute(&self);
-    fn print_analysis(&self);
+    /// returns `true` if the program ran without errors
+    fn execute(&self) -> bool;
+    /// returns `true` if the file could be analyzed without errors
+    fn print_analysis(&self) -> bool;
 }
 
 impl<W: Word, const DEBUG: bool> Vm for PL0VM<W, DEBUG> {
-    fn execute(&self) { PL0VM::execute(self) }
-    fn print_analysis(&self) { PL0VM::print_analysis(self) }
+    fn execute(&self) -> bool { PL0VM::execute(self) }
+    fn print_analysis(&self) -> bool { PL0VM::print_analysis(self) }
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -177,10 +180,10 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
         Data::try_from_bytes(self.program.get(offset..))
     }
 
-    pub fn print_analysis(&self) {
+    pub fn print_analysis(&self) -> bool {
         if self.program.len() <= 4 || self.program[3] > 0 {
             error(&t!("pl0.invalid_file"));
-            return;
+            return false;
         }
 
         let mut pc = 4;
@@ -202,7 +205,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
         }
         if arch != 2 && arch != 4 && arch != 8 {
             error(&t!("pl0.arch_invalid", arch = arch:{:04X}));
-            return;
+            return false;
         }
 
         let print_arg = |pc: &mut usize, last: bool| {
@@ -225,8 +228,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
             let op = match OpCode::try_from(*byte) {
                 Ok(op) => op,
                 Err(_) => {
-                    error(&t!("pl0.unknown_opcode", op = byte:{:02X}));
-                    break;
+                    return error(&t!("pl0.unknown_opcode", op = byte:{:02X}));
                 },
             };
             print!("{:04X}: {:02X} {:<21} ", pc, byte, op);
@@ -245,8 +247,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     let target = match (pc + ARG_SIZE).checked_add_signed(arg as isize) {
                         Some(target) => target,
                         None => {
-                            error(&t!("pl0.invalid_jump", pc = pc, arg = arg));
-                            break;
+                            return error(&t!("pl0.invalid_jump", pc = pc, arg = arg));
                         },
                     };
                     print!("{}{:0HEX_ARG_SIZE$X} => {:0HEX_ARG_SIZE$X}", if arg < 0 { "-" } else { "" }, arg.abs(), target);
@@ -279,8 +280,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     let str = match String::from_utf8(strb) {
                         Ok(str) => str,
                         Err(err) => {
-                            error(&t!("pl0.invalid_str", err = err));
-                            break;
+                            return error(&t!("pl0.invalid_str", err = err));
                         }
                     };
                     print!("\"{str}\"");
@@ -293,19 +293,24 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
 
             if rem_bytes <= 0 && procedure_count == 0 { break; }
         }
-        (0..((self.program.len() - pc) / Data::SIZE)).map(|i| self.read_data(pc + Data::SIZE * i)).enumerate().for_each(|(i, constant)| {
+        for i in 0..(self.program.len().saturating_sub(pc) / Data::SIZE) {
             let ds2 = Data::SIZE * 2;
-            let c = match constant {
+            let c = match self.read_data(pc + Data::SIZE * i) {
                 Some(val) => val,
                 None => return error(&t!("pl0.error.invalid_constant_read", i = i)),
             }.i64();
             let cstr = format!("{:0ds2$X}", c);
             println!("{} {:04}: 0x{} = {}", t!("pl0.constant"), i, &cstr[cstr.len() - ds2..], c);
-        });
+        }
+        true
     }
 
     fn load_data(&self) -> Option<(Vec<Procedure>, Vec<Data>)> {
         let mut procedure_count = self.read_arg(0).expect("failed to read procedure count - should be unreachable");
+        if procedure_count <= 0 {
+            error(&t!("pl0.error.invalid_procedure_count", count = procedure_count));
+            return None;
+        }
         let mut procedures = Vec::with_capacity(procedure_count as usize);
         procedures.resize_with(procedures.capacity(), || None);
         let mut pc = 4;
@@ -343,17 +348,25 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
 
             if rem_bytes <= 0 && procedure_count == 0 { break; }
         }
-        Some((
-            procedures.into_iter().map(|procedure| procedure.unwrap()).collect(),
-            (0..((self.program.len() - pc) / Data::SIZE)).map(|i| self.read_data(pc + Data::SIZE * i).expect(&t!("pl0.error.invalid_constant_read", i = i))).collect(),
-        ))
+        let Some(procedures) = procedures.into_iter().collect::<Option<Vec<_>>>() else {
+            error(&t!("pl0.error.preload_error"));
+            return None;
+        };
+        let mut constants = Vec::new();
+        for i in 0..(self.program.len().saturating_sub(pc) / Data::SIZE) {
+            match self.read_data(pc + Data::SIZE * i) {
+                Some(val) => constants.push(val),
+                None => { error(&t!("pl0.error.invalid_constant_read", i = i)); return None },
+            }
+        }
+        Some((procedures, constants))
     }
 
     //noinspection RsConstantConditionIf
-    pub fn execute(&self) {
+    pub fn execute(&self) -> bool {
         if self.program.len() <= 4 || self.program[3] > 0 {
             error(&t!("pl0.invalid_file"));
-            return;
+            return false;
         }
 
         // --- architecture check ---
@@ -372,12 +385,12 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
         }
         if arch_bytes != 2 && arch_bytes != 4 && arch_bytes != 8 {
             error(&t!("pl0.arch_invalid", arch = arch_bytes:{:04X}));
-            return;
+            return false;
         }
 
         let (mut procedures, constants) = match self.load_data() {
             Some(val) => val,
-            None => return,
+            None => return false,
         };
 
         // --- execution state ---
@@ -401,14 +414,16 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
 
         // --- main execution loop ---
         loop {
-            let byte = self.program[pc];
+            let byte = match self.program.get(pc) {
+                Some(&val) => val,
+                None => return error(&t!("pl0.error.invalid_pc", pc = pc:{:04X})),
+            };
 
             // try to get op code from current byte
             let op = match OpCode::try_from(byte) {
                 Ok(op) => op,
                 Err(_) => {
-                    error(&t!("pl0.unknown_opcode", op = byte:{:02X}));
-                    break;
+                    return error(&t!("pl0.unknown_opcode", op = byte:{:02X}));
                 },
             };
             if DEBUG { print!("\t@{pc:04X}: {:<21}", op); }
@@ -421,9 +436,9 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     };
-                    if proc_i < 0 {
+                    if proc_i < 0 || proc_i as usize >= procedures.len() {
                         error(&t!("pl0.enter_invalid_proc", id = proc_i));
-                        return;
+                        return false;
                     }
                     let varlen = match pop_argument(&mut pc) {
                         Some(val) => val,
@@ -436,7 +451,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                 OpCode::ReturnProc => {
                     if cur_proc_i == 0 {
                         if DEBUG { println!("{}", t!("pl0.exiting")); }
-                        break;
+                        return true;
                     } else {
                         stack.truncate(procedures[cur_proc_i].frame_ptr);
                         // restore the frame pointer of the previous activation of this procedure (needed for recursion)
@@ -462,9 +477,9 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     };
-                    if proc_id < 0 {
+                    if proc_id < 0 || proc_id as usize >= procedures.len() {
                         error(&t!("pl0.call_invalid_proc", id = proc_id));
-                        return;
+                        return false;
                     }
                     stack.extend((pc as u64).to_le_bytes());
                     stack.extend((fp as u64).to_le_bytes());
@@ -485,7 +500,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     };
                     if addr < 0 {
                         error(&t!("pl0.invalid_local_var_val", addr = addr));
-                        return;
+                        return false;
                     }
                     let data = match Data::try_from_bytes(stack.get(offsetted(&fp, addr as isize)..)) {
                         Some(val) => val,
@@ -501,7 +516,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     };
                     if addr < 0 {
                         error(&t!("pl0.invalid_main_var_val", addr = addr));
-                        return;
+                        return false;
                     }
                     let data = match Data::try_from_bytes(stack.get(offsetted(&procedures[0].frame_ptr, addr as isize)..)) {
                         Some(val) => val,
@@ -519,9 +534,9 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     } as usize;
-                    if addr < 0 {
+                    if addr < 0 || proc_index >= procedures.len() {
                         error(&t!("pl0.invalid_global_var_val", addr = addr, proc_index = proc_index));
-                        return;
+                        return false;
                     }
                     let data = match Data::try_from_bytes(stack.get(offsetted(&procedures[proc_index].frame_ptr, addr as isize)..)) {
                         Some(val) => val,
@@ -537,7 +552,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     };
                     if addr < 0 {
                         error(&t!("pl0.invalid_local_var_addr", addr = addr));
-                        return;
+                        return false;
                     }
                     let data = Data::try_from_bytes(Some(&offsetted(&fp, addr as isize).to_le_bytes())).expect("failed to convert offset to Data");
                     if DEBUG { print!("{}", t!("pl0.pushed_addr", addr = offsetted(&fp, addr as isize))); }
@@ -550,7 +565,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     };
                     if addr < 0 {
                         error(&t!("pl0.invalid_main_var_addr", addr = addr));
-                        return;
+                        return false;
                     }
                     let data = Data::try_from_bytes(Some(&offsetted(&procedures[0].frame_ptr, addr as isize).to_le_bytes())).expect("failed to convert offset to Data");
                     if DEBUG { print!("{}", t!("pl0.pushed_addr", addr = offsetted(&procedures[0].frame_ptr, addr as isize))); }
@@ -565,9 +580,9 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     } as usize;
-                    if addr < 0 {
+                    if addr < 0 || proc_index >= procedures.len() {
                         error(&t!("pl0.invalid_global_var_addr", addr = addr, proc_index = proc_index));
-                        return;
+                        return false;
                     }
                     if DEBUG {
                         print!("{}", t!("pl0.pushed_global_addr", proc_index = proc_index, addr = addr, push_addr = offsetted(&procedures[proc_index].frame_ptr, addr as isize)));
@@ -580,11 +595,10 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     };
-                    if c < 0 {
-                        error(&t!("pl0.invalid_constant", c = c));
-                        return;
-                    }
-                    let cd = constants[c as usize].clone();
+                    let cd = match usize::try_from(c).ok().and_then(|c| constants.get(c)) {
+                        Some(&val) => val,
+                        None => return error(&t!("pl0.invalid_constant", c = c)),
+                    };
                     if DEBUG { print!("{}", t!("pl0.pushed_constant", c = c, val = cd.i64())); }
                     cd.push(&mut stack);
                 }
@@ -621,11 +635,15 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     // wait for user to input a valid number
                     'input_loop: loop {
                         let mut line = String::new();
-                        stdin().lock().read_line(&mut line).expect("Input failed");
+                        match stdin().lock().read_line(&mut line) {
+                            Ok(0) | Err(_) => return error(&t!("pl0.error.input_eof")),
+                            Ok(_) => {},
+                        }
                         let input: Result<i64, _> = line.trim().parse();
                         match input {
                             Ok(num) => {
-                                Data::from_bytes(&num.to_le_bytes()).write(&mut stack, offsetted(&fp, addr.i64() as isize));
+                                // the address was pushed by PushAdr*, so it is already absolute
+                                Data::from_i64(num).write(&mut stack, addr.i64() as usize);
                                 break 'input_loop;
                             },
                             Err(_) => {
@@ -666,7 +684,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_stack_read")),
                     }.i64();
-                    let val = left + right;
+                    let val = left.wrapping_add(right);
                     if DEBUG { print!("{left} + {right} = {val}") }
                     Data::from_i64(val).push(&mut stack);
                 }
@@ -679,7 +697,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_stack_read")),
                     }.i64();
-                    let val = left - right;
+                    let val = left.wrapping_sub(right);
                     if DEBUG { print!("{left} - {right} = {val}") }
                     Data::from_i64(val).push(&mut stack);
                 }
@@ -692,7 +710,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_stack_read")),
                     }.i64();
-                    let val = left * right;
+                    let val = left.wrapping_mul(right);
                     if DEBUG { print!("{left} * {right} = {val}") }
                     Data::from_i64(val).push(&mut stack);
                 }
@@ -705,7 +723,10 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_stack_read")),
                     }.i64();
-                    let val = left / right;
+                    if right == 0 {
+                        return error(&t!("pl0.error.division_by_zero"));
+                    }
+                    let val = left.wrapping_div(right);
                     if DEBUG { print!("{left} / {right} = {val}") }
                     Data::from_i64(val).push(&mut stack);
                 }
@@ -794,7 +815,10 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                         Some(val) => val,
                         None => return error(&t!("pl0.error.invalid_arg_read", addr = pc:{:04X})),
                     };
-                    pc = offsetted(&pc, offset as isize);
+                    pc = match pc.checked_add_signed(offset as isize) {
+                        Some(val) => val,
+                        None => return error(&t!("pl0.invalid_jump", pc = pc, arg = offset)),
+                    };
                     if DEBUG { print!("{}", t!("pl0.jumping_to", pc = pc:{:04X})); }
                 }
                 OpCode::JumpIfFalse => {
@@ -808,19 +832,21 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
                     };
                     if DEBUG { print!("{}", t!("pl0.jumping_if_bool", bool = dat == 0)); }
                     if dat == 0 {
-                        pc = offsetted(&pc, offset as isize);
+                        pc = match pc.checked_add_signed(offset as isize) {
+                            Some(val) => val,
+                            None => return error(&t!("pl0.invalid_jump", pc = pc, arg = offset)),
+                        };
                         if DEBUG { print!("{}", t!("pl0.jumping_if_where", pc = pc:{:04X})); }
                     }
                 }
 
                 OpCode::PutString => {
-                    let bytes: Vec<u8> = self.program[pc..].iter().take_while(|&&b| b != 0).map(|&b| b).collect();
+                    let bytes: Vec<u8> = self.program.iter().skip(pc).take_while(|&&b| b != 0).map(|&b| b).collect();
                     pc += bytes.len() + 1;
                     let str = match String::from_utf8(bytes) {
                         Ok(str) => str,
                         Err(err) => {
-                            error(&format!("\n{}", t!("pl0.invalid_str", err = err)));
-                            break;
+                            return error(&format!("\n{}", t!("pl0.invalid_str", err = err)));
                         }
                     };
                     if DEBUG {
@@ -855,7 +881,7 @@ impl<Data: Word, const DEBUG: bool> PL0VM<Data, DEBUG> {
 
                 OpCode::EndOfCode => {
                     if DEBUG { println!(); }
-                    break;
+                    return true;
                 }
 
                 /*

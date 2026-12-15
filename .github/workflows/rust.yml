@@ -4,7 +4,6 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 env:
   CARGO_TERM_COLOR: always
@@ -16,5 +15,16 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: E2E tests (debug)
+      run: cargo test --verbose --test e2e
+    - name: E2E tests (release)
+      run: cargo test --release --verbose --test e2e
     - name: Build
-      run: cargo build --verbose
+      run: cargo build --release --verbose
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: pl0_vm_rs-linux-x86_64
+        path: target/release/pl0_vm_rs
+        retention-days: 30
+        if-no-files-found: error

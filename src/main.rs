@@ -1,6 +1,7 @@
 use std::env;
+use std::io::ErrorKind;
 use std::process::exit;
-use crate::pl0_vm::{load_vm_from_file};
+use crate::pl0_vm::{load_vm_from_file, LoadError};
 use rust_i18n::t;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -43,21 +44,34 @@ fn main() {
     }
 
     let Some(filename) = filename_arg else {
-        println!("{}", t!("no_filename"));
-        return;
+        eprintln!("{}", t!("no_filename"));
+        exit(1);
     };
 
-    let pl0vm = match load_vm_from_file(filename, debug) {
+    // try the name as given first, then with `.cl0` appended
+    let mut result = load_vm_from_file(filename, debug);
+    if let Err(LoadError::Io(err)) = &result {
+        if err.kind() == ErrorKind::NotFound && !filename.ends_with(".cl0") {
+            let with_ext = format!("{filename}.cl0");
+            if let Ok(vm) = load_vm_from_file(&with_ext, debug) {
+                result = Ok(vm);
+            }
+        }
+    }
+    let pl0vm = match result {
         Ok(pl0vm) => pl0vm,
         Err(err) => {
-            println!("{} - {}", t!("file_error", file = filename), err);
-            return
+            eprintln!("{} - {}", t!("file_error", file = filename), err);
+            exit(1);
         }
     };
 
-    if analyze_only {
-        pl0vm.print_analysis();
+    let ok = if analyze_only {
+        pl0vm.print_analysis()
     } else {
-        pl0vm.execute();
+        pl0vm.execute()
+    };
+    if !ok {
+        exit(1);
     }
 }
