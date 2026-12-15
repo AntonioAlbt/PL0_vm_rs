@@ -1,0 +1,7 @@
+description: JmpNot springt nur bei 0, beliebige Werte ≠ 0 gelten als wahr; Jmp 0 ist ein No-op.
+
+=== run
+--- stdout
+100
+200
+300

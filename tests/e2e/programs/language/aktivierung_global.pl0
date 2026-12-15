@@ -1,0 +1,23 @@
+// Eigenheit der Original-VM (r24.c): Zugriffe auf Variablen umgebender Prozeduren
+// (PushValVarGlob) benutzen den Rahmen der ZULETZT betretenen Aktivierung dieser
+// Prozedur (pInfProc[p].iFrame), nicht einen statischen Link. Nach Rückkehr aus einer
+// inneren Aktivierung von p zeigt dieser Eintrag erst dann wieder auf den äußeren
+// Rahmen, wenn p selbst wieder aktiv ist. q liest daher nach `call p` das x der
+// bereits beendeten inneren Aktivierung.
+var d;
+procedure p;
+  var x;
+  procedure q;
+  begin
+    !x;
+    if d > 0 then begin d := d - 1; call p end;
+    !x
+  end;
+begin
+  x := d * 10 + 1;
+  call q
+end;
+begin
+  d := 2;
+  call p
+end.

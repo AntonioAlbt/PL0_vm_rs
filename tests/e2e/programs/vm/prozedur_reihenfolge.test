@@ -1,0 +1,7 @@
+description: main steht als erste Prozedur in der Datei, Prozedurnummern nicht in Dateireihenfolge.
+
+=== run
+--- stdout
+10
+20
+15

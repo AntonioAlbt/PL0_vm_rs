@@ -1,0 +1,10 @@
+; Folie 12 "Beispiele: Ausdrücke" (oben)
+arch 4
+proc 0 vars 0         ; 0000: EntryProc 0010,0000,0000
+  PushConst 1         ; 0007  5
+  PushConst 0         ; 000A  c
+  Add                 ; 000D
+  PutVal              ; 000E
+  ReturnProc          ; 000F
+end
+const 1, 5

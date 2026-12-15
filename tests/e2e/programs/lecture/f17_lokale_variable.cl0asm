@@ -1,0 +1,29 @@
+; Folie 17 "Beispiel: Prozedur-Aufruf mit lokaler Variable"
+arch 4
+proc 1 vars 4         ; 0000: EntryProc 0027,0001,0004
+  PushAdrVarLocal 0   ; 0007
+  PushValVarMain 0    ; 000A
+  StoreVal            ; 000D
+  PushValVarMain 4    ; 000E
+  PushValVarLocal 0   ; 0011
+  CmpGreaterThen      ; 0014
+  JmpNot 7            ; 0015
+  PushAdrVarLocal 0   ; 0018
+  PushValVarMain 4    ; 001B
+  StoreVal            ; 001E
+  PushAdrVarMain 8    ; 001F
+  PushValVarLocal 0   ; 0022
+  StoreVal            ; 0025
+  ReturnProc          ; 0026
+end
+proc 0 vars 0x0C      ; 0027: EntryProc 0017,0000,000C
+  PushAdrVarMain 0    ; 002E
+  GetVal              ; 0031
+  PushAdrVarMain 4    ; 0032
+  GetVal              ; 0035
+  Call 1              ; 0036
+  PushValVarMain 8    ; 0039
+  PutVal              ; 003C
+  ReturnProc          ; 003D
+end
+const 2

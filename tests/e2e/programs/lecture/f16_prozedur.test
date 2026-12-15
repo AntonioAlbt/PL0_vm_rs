@@ -1,0 +1,16 @@
+description: Folie 16 – Prozedur ohne lokale Variablen greift auf Main-Variablen zu.
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 16
+
+=== run
+--- stdin
+2
+8
+--- stdout
+8
+
+=== run 2
+--- stdin
+8
+2
+--- stdout
+8

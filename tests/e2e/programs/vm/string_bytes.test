@@ -1,0 +1,10 @@
+description: PutString mit Tab, eingebettetem Zeilenumbruch, leerem String und UTF-8-Bytes.
+
+=== run
+--- stdout
+a	b
+zwei
+Zeilen
+
+äöü
+7

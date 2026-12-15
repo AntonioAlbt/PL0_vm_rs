@@ -1,0 +1,31 @@
+; Rekursion: jede Aktivierung bekommt eigene lokale Variablen; nach der Rückkehr
+; sieht der Aufrufer wieder seine eigenen Werte (r24: Rahmen wird beim Return
+; aus dem Stack wiederhergestellt). Main-Variable 0 zählt von 3 herunter.
+arch 4
+proc 1 vars 4
+  PushAdrVarLocal 0
+  PushValVarMain 0
+  StoreVal            ; l := n
+  PushAdrVarMain 0
+  PushValVarMain 0
+  PushConst 1
+  Sub
+  StoreVal            ; n := n - 1
+  PushValVarLocal 0
+  PushConst 1
+  CmpGreaterThen
+  JmpNot weiter
+  Call 1
+weiter:
+  PushValVarLocal 0
+  PutVal              ; eigenes l
+  ReturnProc
+end
+proc 0 vars 4
+  PushAdrVarMain 0
+  PushConst 0
+  StoreVal
+  Call 1
+  ReturnProc
+end
+const 3, 1

@@ -1,0 +1,32 @@
+// Rekursive Fibonacci-Zahlen ohne Parameter: Argument n und Ergebnis r global,
+// Zwischenwerte in lokalen Variablen (jede Aktivierung hat ihren eigenen Rahmen).
+var n, r, i;
+procedure fib;
+  var merk, teil;
+  begin
+    if n < 2 then r := n
+    else
+    begin
+      merk := n;
+      n := merk - 1;
+      call fib;
+      teil := r;
+      n := merk - 2;
+      call fib;
+      r := teil + r;
+      n := merk
+    end
+  end;
+begin
+  i := 0;
+  while i <= 15 do
+  begin
+    n := i;
+    call fib;
+    !r;
+    i := i + 1
+  end;
+  ?n;
+  call fib;
+  !r
+end.

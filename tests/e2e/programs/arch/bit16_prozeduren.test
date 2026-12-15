@@ -1,0 +1,13 @@
+description: 16-Bit-Code mit lokalen und globalen Variablen und Eingabe.
+
+=== n=6
+--- stdin
+6
+--- stdout
+42
+
+=== n=-100
+--- stdin
+-100
+--- stdout
+-700

@@ -1,0 +1,9 @@
+; Header behauptet 2 Prozeduren, die Datei enthält nur eine.
+nprocs 2
+arch 4
+proc 0 vars 0
+  PushConst 0
+  PutVal
+  ReturnProc
+end
+const 1

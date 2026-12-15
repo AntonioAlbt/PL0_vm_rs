@@ -6,6 +6,12 @@ Usage: `pl0_vm_rs [flags] <filename>`
 
 See more information with `pl0_vm_rs --help`.
 
+## Tests
+
+`cargo test --test e2e` runs the end-to-end tests: compiled PL0 programs (original test programs,
+lecture examples, own tests, hand-assembled CL0) with expected output. See
+[tests/e2e/README.md](tests/e2e/README.md) (German) for the format and the tooling.
+
 ## Benchmarks
 
 `cargo bench` runs the release binary on the programs in `benches/programs/`

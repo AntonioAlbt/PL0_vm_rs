@@ -1,0 +1,5 @@
+description: Call auf nicht existierende Prozedurnummer – Fehler ohne Panic.
+r24: differs – r24 indiziert die Prozedurtabelle ohne Prüfung (Segfault)
+
+=== run
+exit: failure

@@ -1,0 +1,33 @@
+; 16-Bit-Architektur (0x0200): Konstanten und Variablen sind 2 Byte groß,
+; Variablen-Displacements daher 0, 2, 4 ...; Überlauf im Zweierkomplement (int16_t).
+arch 2
+proc 0 vars 4
+  PushAdrVarMain 0
+  PushConst 0         ; 32767
+  StoreVal
+  PushAdrVarMain 2
+  PushConst 1         ; -32768
+  StoreVal
+  PushValVarMain 0
+  PutVal              ; 32767
+  PushValVarMain 2
+  PutVal              ; -32768
+  PushValVarMain 0
+  PushConst 2
+  Add
+  PutVal              ; 32767 + 1 = -32768
+  PushValVarMain 2
+  PushConst 2
+  Sub
+  PutVal              ; -32768 - 1 = 32767
+  PushConst 3
+  PushConst 3
+  Mul
+  PutVal              ; 300 * 300 = 90000 -> 24464
+  PushConst 4
+  PushConst 5
+  Div
+  PutVal              ; -7 / 2 = -3
+  ReturnProc
+end
+const 32767, -32768, 1, 300, -7, 2

@@ -1,0 +1,48 @@
+description: Kommandozeile der VM – normale Ausführung, -a/-d, Dateiname ohne .cl0, fehlende Datei, --help.
+# In `args:` steht {cl0} für den absoluten Pfad der .cl0-Datei, {cl0-stem} für denselben Pfad ohne Endung.
+
+=== normale Ausführung
+--- stdin
+21
+--- stdout
+Doppelt:
+42
+
+=== --analyze führt nicht aus
+args: --analyze {cl0}
+--- stdin
+21
+--- stdout-not-contains
+42
+
+=== -a Kurzform
+args: -a {cl0}
+--- stdout-not-contains
+Doppelt:
+
+=== --debug führt aus
+args: --debug {cl0}
+--- stdin
+21
+--- stdout-contains
+Doppelt:
+42
+
+=== Dateiname ohne .cl0 (r24 hängt .cl0 an)
+args: {cl0-stem}
+--- stdin
+5
+--- stdout
+Doppelt:
+10
+
+=== Datei existiert nicht
+args: {cl0-stem}-gibt-es-nicht.cl0
+exit: failure
+
+=== --help
+args: --help
+--- stdout-contains
+pl0_vm_rs
+--analyze
+--debug

@@ -1,0 +1,12 @@
+; Folie 12 "Beispiele: Ausdrücke" (unten) – Punkt vor Strich
+arch 4
+proc 0 vars 0         ; 0000: EntryProc 0014,0000,0000
+  PushConst 1         ; 0007  5
+  PushConst 0         ; 000A  c
+  PushConst 2         ; 000D  3
+  Mul                 ; 0010
+  Add                 ; 0011
+  PutVal              ; 0012
+  ReturnProc          ; 0013
+end
+const 2, 5, 3

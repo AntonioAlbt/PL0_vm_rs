@@ -1,0 +1,15 @@
+// Beleg-Erweiterung: true/false, not, and, or, Klammern in Bedingungen,
+// Ausgabe einer Bedingung als 0/1.
+var a, b;
+begin
+  a := 3; b := 5;
+  if true then !1;
+  if false then !0 else !2;
+  if not (a > b) then !3;
+  if a < b and b < 10 then !4;
+  if a > b or b = 5 then !5;
+  if not true or false then !0 else !6;
+  if (a = 3 or a = 4) and not (b = 3) then !7;
+  ! a < b;
+  ! a > b
+end.

@@ -1,0 +1,6 @@
+description: Globaler Zugriff mit Prozedurnummer 0 trifft Main-Variablen.
+
+=== run
+--- stdout
+42
+21

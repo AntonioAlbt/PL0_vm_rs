@@ -1,0 +1,10 @@
+description: 16-Bit-Code – 2-Byte-Konstanten/Variablen, Überlauf auf int16_t.
+
+=== run
+--- stdout
+32767
+-32768
+-32768
+32767
+24464
+-3

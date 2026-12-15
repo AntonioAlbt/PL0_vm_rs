@@ -1,0 +1,7 @@
+description: Lokale Variablen rekursiver Aktivierungen sind getrennt und werden beim Return wiederhergestellt.
+
+=== run
+--- stdout
+1
+2
+3

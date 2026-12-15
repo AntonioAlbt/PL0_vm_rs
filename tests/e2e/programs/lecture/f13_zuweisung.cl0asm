@@ -1,0 +1,17 @@
+; Folie 13 "Beispiel: Zuweisung" – gleiche Konstantenwerte (2 und c=2) teilen sich einen Eintrag
+arch 4
+proc 0 vars 4         ; 0000: EntryProc 001F,0000,0004
+  PushAdrVarMain 0    ; 0007
+  PushConst 0         ; 000A  2
+  PushConst 0         ; 000D  c
+  Mul                 ; 0010
+  StoreVal            ; 0011
+  PushConst 1         ; 0012  5
+  PushConst 0         ; 0015  c
+  PushValVarMain 0    ; 0018  a
+  Mul                 ; 001B
+  Add                 ; 001C
+  PutVal              ; 001D
+  ReturnProc          ; 001E
+end
+const 2, 5

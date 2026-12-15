@@ -1,0 +1,19 @@
+// Konstanten: Konstantentabelle am Dateiende, gleiche Werte, negative Konstanten,
+// Konstanten in Prozeduren, große Werte (32 Bit).
+// Achtung: Der Beleg-Compiler übersetzt Main-Konstanten innerhalb von Prozeduren falsch
+// (als PushValVarMain), deshalb nutzt p hier nur eigene Konstanten.
+const eins = 1, zwei = 2, auchzwei = 2, minus = -5, gross = 2147483647, klein = -2147483647;
+procedure p;
+  const lokal = 100, eins = 1;
+  begin
+    !lokal + eins
+  end;
+begin
+  !eins;
+  !zwei + auchzwei;
+  !minus;
+  !gross;
+  !klein;
+  call p;
+  !minus * minus
+end.

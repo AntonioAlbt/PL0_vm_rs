@@ -1,0 +1,14 @@
+// String-Ausgabe (PutString, nullterminiert im Code): leer, Sonderzeichen, UTF-8,
+// langer String; mehrere Ausgaben in einer !-Anweisung (Beleg-Erweiterung) => je eine Zeile.
+var a;
+begin
+  !"Hallo Welt";
+  !"";
+  !"Umlaute: äöüÄÖÜß €";
+  !"Sonderzeichen: !#$%&'()*+,-./:;<=>?@[\]^_`{|}~";
+  !"  führende und folgende Leerzeichen  ";
+  !"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789";
+  a := 42;
+  !"a = " a;
+  !"Ende"
+end.

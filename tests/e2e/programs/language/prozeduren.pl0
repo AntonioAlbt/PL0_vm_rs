@@ -1,0 +1,42 @@
+// Prozeduren: drei Verschachtelungsebenen, Zugriff auf Main-, eigene und Variablen
+// umgebender Prozeduren (PushAdr/ValVarGlobal), Geschwister-Aufrufe, Verschattung
+// (lokales x überdeckt Main-x), lokale Variablen bleiben nach Rückkehr nicht erhalten
+// (werden neu angelegt; hier immer vor Benutzung gesetzt).
+var x, y;
+procedure setze;
+begin
+  y := 7
+end;
+procedure aussen;
+  var a, x;
+  procedure mitte;
+    var b;
+    procedure innen;
+      var c;
+      begin
+        c := 3;
+        a := a + c;     // Variable von aussen
+        b := b + c;     // Variable von mitte
+        x := 99;        // x von aussen (verschattet Main-x)
+        !a; !b; !c
+      end;
+    begin
+      b := 20;
+      call innen;
+      !b
+    end;
+  begin
+    a := 10;
+    x := 1;
+    call mitte;
+    !a;
+    !x;
+    call setze
+  end;
+begin
+  x := 5;
+  y := 0;
+  call aussen;
+  !x;         // Main-x unverändert: 5
+  !y          // von setze gesetzt: 7
+end.

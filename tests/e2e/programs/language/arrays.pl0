@@ -1,0 +1,35 @@
+// Beleg-Erweiterung: Arrays (Adressrechnung mit Mul/Add, Swap zum Lesen).
+// Array in Main und lokal in einer Prozedur, Indexausdrücke, Bubblesort.
+var i, j, t, n;
+array f[10];
+procedure lokal;
+  var k;
+  array q[3];
+  begin
+    k := 0;
+    while k < 3 do begin q[k] := (k + 1) * 100; k := k + 1 end;
+    !q[0] + q[1] + q[2];
+    !f[9]
+  end;
+begin
+  n := 10;
+  i := 0;
+  while i < n do begin f[i] := (i * 7) - (((i * 7) / 10) * 10); i := i + 1 end;
+  i := 0;
+  while i < n - 1 do
+  begin
+    j := 0;
+    while j < (n - 1) - i do
+    begin
+      if f[j] > f[j + 1] then
+      begin
+        t := f[j]; f[j] := f[j + 1]; f[j + 1] := t
+      end;
+      j := j + 1
+    end;
+    i := i + 1
+  end;
+  i := 0;
+  while i < n do begin !f[i]; i := i + 1 end;
+  call lokal
+end.

@@ -1,0 +1,9 @@
+// Format der Eingabe: eine Zahl pro Zeile (optional mit Vorzeichen). Das weitergehende
+// scanf("%d")-Verhalten der Original-VM (mehrere Zahlen pro Zeile) wird nicht verlangt.
+var a, b;
+begin
+  ?a;
+  ?b;
+  !a;
+  !b
+end.

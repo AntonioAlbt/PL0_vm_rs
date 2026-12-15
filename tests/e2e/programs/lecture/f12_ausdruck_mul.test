@@ -1,0 +1,6 @@
+description: Folie 12 – `const c=2; !5+c*3.` (Punkt-vor-Strich, Mul + Add).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 12
+
+=== run
+--- stdout
+11

@@ -1,0 +1,7 @@
+description: Header nennt mehr Prozeduren als vorhanden – Fehler ohne Panic, Programm wird nicht ausgeführt.
+r24: differs – r24 liest über das Dateiende hinaus und stürzt ab
+
+=== run
+exit: failure
+--- stdout-not-contains
+1

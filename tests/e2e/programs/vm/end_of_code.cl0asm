@@ -1,0 +1,21 @@
+; EndOfCode (0x1E) beendet das Programm sofort – auch aus einer Prozedur heraus.
+; (r24 erzeugt den Befehl selbst: das Rücksprungziel von main zeigt auf Byte 3 der Datei,
+; das beim Laden mit EndOfCode überschrieben wird.)
+arch 4
+proc 1 vars 4
+  PushConst 1
+  PutVal              ; 2
+  EndOfCode
+  PushConst 2
+  PutVal              ; nie
+  ReturnProc
+end
+proc 0 vars 0
+  PushConst 0
+  PutVal              ; 1
+  Call 1
+  PushConst 2
+  PutVal              ; nie
+  ReturnProc
+end
+const 1, 2, 3

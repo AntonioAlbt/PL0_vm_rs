@@ -1,0 +1,10 @@
+; Folie 11 "Einfachstes Beispiel mit Hexdump" – Listing des Referenz-Compilers von Prof. Beck.
+; Hexdump laut Folie: 01 00 04 00 1a 0c 00 00 00 00 00 06 00 00 08 17 05 00 00 00
+; (identisch für `const fuenf=5; !fuenf.`)
+arch 4
+proc 0 vars 0         ; 0000: 1A EntryProc 000C,0000,0000
+  PushConst 0         ; 0007
+  PutVal              ; 000A
+  ReturnProc          ; 000B
+end
+const 5               ; Const 0000:0005

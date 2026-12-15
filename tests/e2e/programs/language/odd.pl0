@@ -1,0 +1,16 @@
+// odd liefert 1 für ungerade Zahlen (auch negative), sonst 0 (r24: val & 1).
+var a;
+procedure t;
+begin
+  if odd a then !1 else !0
+end;
+begin
+  a := 0; call t;          // 0
+  a := 1; call t;          // 1
+  a := 2; call t;          // 0
+  a := 0 - 1; call t;      // 1
+  a := 0 - 2; call t;      // 0
+  a := 0 - 3; call t;      // 1
+  a := 2147483647; call t; // 1
+  a := 2 * 1073741823; call t  // 0
+end.

@@ -1,0 +1,19 @@
+; PushAdr/ValVarGlobal mit Prozedurnummer 0 adressiert Main-Variablen (gleich wie *Main).
+arch 4
+proc 1 vars 4
+  PushAdrVarGlobal 4 0
+  PushConst 0
+  StoreVal
+  PushValVarGlobal 4 0
+  PushValVarMain 4
+  Add
+  PutVal
+  ReturnProc
+end
+proc 0 vars 8
+  Call 1
+  PushValVarMain 4
+  PutVal
+  ReturnProc
+end
+const 21

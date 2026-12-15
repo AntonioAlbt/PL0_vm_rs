@@ -1,0 +1,6 @@
+description: Folie 12 – `const c=1; !5+c.` (Konstantentabelle, Addition).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 12
+
+=== run
+--- stdout
+6

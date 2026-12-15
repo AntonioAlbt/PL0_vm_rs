@@ -1,0 +1,6 @@
+description: EndOfCode in einer Prozedur beendet das ganze Programm, Code danach wird nicht ausgeführt.
+
+=== run
+--- stdout
+1
+2

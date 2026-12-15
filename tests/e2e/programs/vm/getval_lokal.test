@@ -1,0 +1,7 @@
+description: GetVal auf die Adresse einer lokalen Variable (PushAdrVarLocal) – Minimalfall zu language/eingabe.
+
+=== 42
+--- stdin
+42
+--- stdout
+42

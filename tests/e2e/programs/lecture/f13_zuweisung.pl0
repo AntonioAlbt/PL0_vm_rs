@@ -1,0 +1,6 @@
+const c=2;
+var a;
+begin
+  a:=2*c;
+  !5+c*a
+end.

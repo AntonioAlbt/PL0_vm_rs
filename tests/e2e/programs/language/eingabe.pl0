@@ -1,0 +1,22 @@
+// Eingaben (GetVal): summiert Zahlen bis zur Eingabe 0, gibt Anzahl und Summe aus.
+// Eingabe in lokale Variable einer Prozedur.
+var summe, anzahl, x;
+procedure lies;
+  var lokal;
+  begin
+    ?lokal;
+    x := lokal
+  end;
+begin
+  summe := 0;
+  anzahl := 0;
+  call lies;
+  while x # 0 do
+  begin
+    summe := summe + x;
+    anzahl := anzahl + 1;
+    call lies
+  end;
+  !anzahl;
+  !summe
+end.

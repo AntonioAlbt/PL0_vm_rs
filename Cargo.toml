@@ -11,6 +11,7 @@ thiserror = "2.0.21"
 
 [dev-dependencies]
 criterion = "0.8.2"
+libtest-mimic = "0.8"
 
 [[bench]]
 name = "vm"
@@ -21,3 +22,9 @@ harness = false
 name = "pl0_vm_rs"
 path = "src/main.rs"
 bench = false
+
+# E2E-Tests für die VM, siehe tests/e2e/README.md
+[[test]]
+name = "e2e"
+path = "tests/e2e.rs"
+harness = false

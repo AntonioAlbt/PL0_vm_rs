@@ -1,0 +1,6 @@
+description: Folie 11 – `!5.` bzw. `const fuenf=5; !fuenf.`, CL0 byte-genau wie vom Referenz-Compiler (Hexdump auf der Folie).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 11
+
+=== run
+--- stdout
+5

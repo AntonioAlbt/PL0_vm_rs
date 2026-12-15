@@ -1,0 +1,26 @@
+; Folie 16 "Beispiel: Prozedur-Aufruf" – Prozeduren vor main, main zuletzt (Prozedurnummer 0)
+arch 4
+proc 1 vars 0         ; 0000: EntryProc 0024,0001,0000
+  PushAdrVarMain 8    ; 0007
+  PushValVarMain 0    ; 000A
+  StoreVal            ; 000D
+  PushValVarMain 4    ; 000E
+  PushValVarMain 8    ; 0011
+  CmpGreaterThen      ; 0014
+  JmpNot 7            ; 0015
+  PushAdrVarMain 8    ; 0018
+  PushValVarMain 4    ; 001B
+  StoreVal            ; 001E
+  PushValVarMain 8    ; 001F
+  PutVal              ; 0022
+  ReturnProc          ; 0023
+end
+proc 0 vars 0x0C      ; 0024: EntryProc 0013,0000,000C
+  PushAdrVarMain 0    ; 002B
+  GetVal              ; 002E
+  PushAdrVarMain 4    ; 002F
+  GetVal              ; 0032
+  Call 1              ; 0033
+  ReturnProc          ; 0036
+end
+const 2

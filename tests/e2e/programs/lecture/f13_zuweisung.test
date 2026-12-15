@@ -1,0 +1,6 @@
+description: Folie 13 – Zuweisung an Main-Variable (PushAdrVarMain + StoreVal) und Lesen (PushValVarMain).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 13
+
+=== run
+--- stdout
+13

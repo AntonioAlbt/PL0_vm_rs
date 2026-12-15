@@ -1,0 +1,7 @@
+; Datei endet mitten im Argument eines Befehls (EntryProc-Länge zeigt über das Dateiende).
+arch 4
+proc 0 vars 0 len 0x10
+  PushConst 0
+  PutVal
+  raw 0x06 0x00
+end

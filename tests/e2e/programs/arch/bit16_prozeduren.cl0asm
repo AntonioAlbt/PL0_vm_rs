@@ -1,0 +1,27 @@
+; 16 Bit: Prozedur mit zwei lokalen Variablen (Displacement 0 und 2), globaler Zugriff
+; aus einer verschachtelten Prozedur, Eingabe in Main-Variable.
+arch 2
+proc 2 vars 0
+  PushAdrVarGlobal 2 1
+  PushValVarGlobal 0 1
+  PushValVarMain 0
+  Mul
+  StoreVal            ; p.b := p.a * main.n
+  ReturnProc
+end
+proc 1 vars 4
+  PushAdrVarLocal 0
+  PushConst 0
+  StoreVal            ; a := 7
+  Call 2
+  PushValVarLocal 2
+  PutVal
+  ReturnProc
+end
+proc 0 vars 2
+  PushAdrVarMain 0
+  GetVal
+  Call 1
+  ReturnProc
+end
+const 7

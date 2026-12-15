@@ -1,0 +1,10 @@
+description: 64-Bit-Eingabe – negative Zahl und Zahl > 32 Bit.
+r24: differs – r2464 liest mit scanf("%d") nur 4 Byte, negative Zahlen werden dadurch positiv
+
+=== negativ und groß
+--- stdin
+-5
+5000000000
+--- stdout
+-5
+10000000000

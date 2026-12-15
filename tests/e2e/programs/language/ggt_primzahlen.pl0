@@ -1,0 +1,31 @@
+// Kleine Algorithmen: ggT (Euklid mit Rest), Primzahlen bis 50 (Probedivision).
+var a, b, t, n, d, prim;
+procedure ggt;
+begin
+  while b # 0 do
+  begin
+    t := a - (a / b) * b;
+    a := b;
+    b := t
+  end;
+  !a
+end;
+begin
+  a := 1071; b := 462; call ggt;   // 21
+  a := 17; b := 5; call ggt;       // 1
+  a := 0; b := 9; call ggt;        // 9
+  !"Primzahlen:";
+  n := 2;
+  while n <= 50 do
+  begin
+    prim := 1;
+    d := 2;
+    while d * d <= n do
+    begin
+      if n - (n / d) * d = 0 then prim := 0;
+      d := d + 1
+    end;
+    if prim = 1 then !n;
+    n := n + 1
+  end
+end.

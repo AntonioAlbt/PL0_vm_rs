@@ -1,0 +1,4 @@
+description: Architekturbytes 0x0300 – Fehler ohne Panic (r24: "wrong virtual machine").
+
+=== run
+exit: failure

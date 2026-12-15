@@ -1,0 +1,7 @@
+# Original-Testprogramm von Prof. Beck.
+description: Kleinstes Programm mit Ausdruck – Vorzeichen-Minus, Klammern, negative Zahl.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/tm.pl0
+
+=== run
+--- stdout
+-7

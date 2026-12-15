@@ -1,0 +1,26 @@
+// Arithmetik: + - * /, Punkt-vor-Strich, Klammern, Vorzeichen.
+// Division schneidet wie in C Richtung 0 ab (r24: tdata / tdata).
+// Hinweis: Ketten gleichrangiger Operatoren immer klammern, der Beleg-Compiler
+// wertet sie sonst rechtsassoziativ aus (10 - 3 - 2 = 9).
+var a, b;
+begin
+  !1 + 2;                // 3
+  !7 - 10;               // -3
+  !6 * 7;                // 42
+  !17 / 5;               // 3
+  !2 + 3 * 4;            // 14   Punkt vor Strich
+  !(2 + 3) * 4;          // 20   Klammern
+  !(10 - 3) - 2;         // 5    linksassoziativ (explizit geklammert)
+  !(100 / 10) / 5;       // 2
+  a := 7;
+  !-a;                   // -7   Vorzeichen (VzMinus)
+  !-a * 2;               // -14  Vorzeichen gilt für ersten Term
+  !- (a + 1);            // -8
+  b := 0 - 7;
+  !b / 2;                // -3   Abschneiden Richtung 0
+  !a / (0 - 2);          // -3
+  !b / (0 - 2);          // 3
+  !b - (b / 2) * 2;      // -1   Rest wie C-%
+  !0 * b;                // 0
+  !a * a * a             // 343
+end.

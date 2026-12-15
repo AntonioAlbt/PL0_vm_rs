@@ -1,0 +1,4 @@
+description: Datei kürzer als der 4-Byte-Header – Fehler ohne Panic.
+
+=== run
+exit: failure

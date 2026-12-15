@@ -1,0 +1,19 @@
+description: Verschachteltes while, while mit sofort falscher Bedingung, repeat-until.
+
+=== run
+--- stdout
+1
+2
+3
+2
+4
+6
+3
+6
+9
+while nie
+repeat
+10
+11
+12
+14

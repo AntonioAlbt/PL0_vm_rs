@@ -1,0 +1,20 @@
+description: Folie 14 – Eingabe mit GetVal (Adresse vom Stack), danach a*a+c.
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 14
+
+=== a=3
+--- stdin
+3
+--- stdout
+11
+
+=== a=-4
+--- stdin
+-4
+--- stdout
+18
+
+=== a=0
+--- stdin
+0
+--- stdout
+2

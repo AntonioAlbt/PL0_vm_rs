@@ -1,0 +1,6 @@
+description: 1500 gleichzeitig gestapelte Werte (Stack muss über die Anfangsgröße hinaus wachsen).
+r24: differs – r24 vergrößert den Stack fehlerhaft (ExtendStack zählt die Größe doppelt) und stürzt ab oder rechnet falsch
+
+=== run
+--- stdout
+4500

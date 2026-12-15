@@ -1,0 +1,21 @@
+description: Grundrechenarten, Punkt-vor-Strich, Klammern, Vorzeichen, Division mit Abschneiden Richtung 0.
+
+=== run
+--- stdout
+3
+-3
+42
+3
+14
+20
+5
+2
+-7
+-14
+-8
+-3
+-3
+3
+-1
+0
+343

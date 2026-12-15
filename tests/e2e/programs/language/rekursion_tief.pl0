@@ -1,0 +1,16 @@
+// Tiefe Rekursion: n Aufrufe ineinander (Stack wächst um n Rahmen) und Summe 0..n
+// beim Rückweg. Testet Stack-Wachstum und korrektes Wiederherstellen der Rahmen.
+var n, s;
+procedure r;
+  var l;
+  begin
+    l := n;
+    if n > 0 then begin n := n - 1; call r end;
+    s := s + l
+  end;
+begin
+  ?n;
+  s := 0;
+  call r;
+  !s
+end.

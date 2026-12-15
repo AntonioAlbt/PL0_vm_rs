@@ -1,0 +1,13 @@
+; Minimalbeispiel: Eingabe direkt in eine lokale Prozedurvariable.
+arch 4
+proc 1 vars 4
+  PushAdrVarLocal 0
+  GetVal
+  PushValVarLocal 0
+  PutVal
+  ReturnProc
+end
+proc 0 vars 4
+  Call 1
+  ReturnProc
+end

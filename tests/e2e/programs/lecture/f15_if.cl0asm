@@ -1,0 +1,22 @@
+; Folie 15 "Beispiel: If-Bedingung" – JmpNot ist relativ zum Befehl nach dem Sprung
+arch 4
+proc 0 vars 0x0C      ; 0000: EntryProc 002C,0000,000C
+  PushAdrVarMain 0    ; 0007
+  GetVal              ; 000A
+  PushAdrVarMain 4    ; 000B
+  GetVal              ; 000E
+  PushAdrVarMain 8    ; 000F
+  PushValVarMain 0    ; 0012
+  StoreVal            ; 0015
+  PushValVarMain 4    ; 0016
+  PushValVarMain 8    ; 0019
+  CmpGreaterThen      ; 001C
+  JmpNot 7            ; 001D  -> 0027
+  PushAdrVarMain 8    ; 0020
+  PushValVarMain 4    ; 0023
+  StoreVal            ; 0026
+  PushValVarMain 8    ; 0027
+  PutVal              ; 002A
+  ReturnProc          ; 002B
+end
+const 2

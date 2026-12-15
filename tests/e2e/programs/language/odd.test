@@ -1,0 +1,12 @@
+description: odd für 0, positive, negative und große Werte.
+
+=== run
+--- stdout
+0
+1
+0
+1
+0
+1
+1
+0

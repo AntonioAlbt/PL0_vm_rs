@@ -1,0 +1,9 @@
+description: Division durch 0 – Programm endet mit Fehler (ohne Panic), vorherige Ausgabe bleibt erhalten.
+r24: differs – r24 stirbt an SIGFPE, die gepufferte Ausgabe "1" geht dabei verloren
+
+=== run
+exit: failure
+--- stdout-prefix
+1
+--- stdout-not-contains
+2

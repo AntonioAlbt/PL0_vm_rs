@@ -1,0 +1,6 @@
+; Call auf eine nicht existierende Prozedurnummer.
+arch 4
+proc 0 vars 0
+  Call 5
+  ReturnProc
+end

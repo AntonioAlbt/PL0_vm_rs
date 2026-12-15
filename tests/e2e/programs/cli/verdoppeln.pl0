@@ -1,0 +1,7 @@
+// Kleines Programm für die Kommandozeilen-Tests: liest eine Zahl und gibt das Doppelte aus.
+var a;
+begin
+  ?a;
+  !"Doppelt:";
+  !a * 2
+end.

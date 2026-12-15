@@ -1,0 +1,7 @@
+description: Pop verwirft den Stackwert, Swap ersetzt Adresse durch Wert (Opcodes 0x1C/0x1D).
+
+=== run
+--- stdout
+11
+33
+44

@@ -1,0 +1,23 @@
+description: Folie 15 – if ohne else (CmpGreaterThen + JmpNot vorwärts).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 15
+
+=== b>a (Sprung nicht genommen)
+--- stdin
+4
+9
+--- stdout
+9
+
+=== b<a (Sprung genommen)
+--- stdin
+9
+4
+--- stdout
+9
+
+=== b=a
+--- stdin
+-3
+-3
+--- stdout
+-3

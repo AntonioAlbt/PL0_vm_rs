@@ -1,0 +1,23 @@
+// Schleifen: verschachteltes while (kleines Einmaleins), while dessen
+// Bedingung sofort falsch ist, repeat-until (Beleg-Erweiterung, läuft mindestens einmal).
+var i, j;
+begin
+  i := 1;
+  while i <= 3 do
+  begin
+    j := 1;
+    while j <= 3 do
+    begin
+      !i * j;
+      j := j + 1
+    end;
+    i := i + 1
+  end;
+  !"while nie";
+  while i < 0 do !999;
+  !"repeat";
+  i := 10;
+  repeat begin !i; i := i + 1 end until i > 12;
+  repeat i := i + 1 until true;
+  !i
+end.

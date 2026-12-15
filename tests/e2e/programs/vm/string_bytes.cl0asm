@@ -1,0 +1,13 @@
+; PutString gibt die Bytes bis zum Nullbyte unverändert aus und hängt '\n' an
+; (r24: printf("%s\n")). Eingebettete Zeilenumbrüche/Tabs und UTF-8 bleiben erhalten.
+arch 4
+proc 0 vars 0
+  PutString "a\tb"
+  PutString "zwei\nZeilen"
+  PutString ""
+  PutString "\xc3\xa4\xc3\xb6\xc3\xbc"
+  PushConst 0
+  PutVal
+  ReturnProc
+end
+const 7

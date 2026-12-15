@@ -1,0 +1,14 @@
+; Folie 14 "Beispiel: Eingabe"
+arch 4
+proc 0 vars 4         ; 0000: EntryProc 0018,0000,0004
+  PushAdrVarMain 0    ; 0007
+  GetVal              ; 000A
+  PushValVarMain 0    ; 000B
+  PushValVarMain 0    ; 000E
+  Mul                 ; 0011
+  PushConst 0         ; 0012
+  Add                 ; 0015
+  PutVal              ; 0016
+  ReturnProc          ; 0017
+end
+const 2

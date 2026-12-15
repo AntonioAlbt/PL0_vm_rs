@@ -1,0 +1,22 @@
+// Alle sechs Vergleichsoperatoren (cmpEQ..cmpGE) für die Paare (1,2), (2,2), (3,2)
+// und negative Zahlen. Ausgabe 1 = wahr, 0 = falsch (über if/else).
+var x, y;
+procedure cmp;
+begin
+  if x = y then !1 else !0;
+  if x # y then !1 else !0;
+  if x < y then !1 else !0;
+  if x > y then !1 else !0;
+  if x <= y then !1 else !0;
+  if x >= y then !1 else !0
+end;
+begin
+  y := 2;
+  x := 1; call cmp;
+  !"--";
+  x := 2; call cmp;
+  !"--";
+  x := 3; call cmp;
+  !"--";
+  x := 0 - 5; y := 0 - 4; call cmp
+end.

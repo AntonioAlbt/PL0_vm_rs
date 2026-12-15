@@ -1,0 +1,27 @@
+description: Eingabeformat – eine Zahl pro Zeile, mit Vorzeichen, letzte Zeile ohne Zeilenumbruch, EOF.
+# Erlaubt ist nur "Zahl\n Zahl\n ..."; das weitergehende scanf-Verhalten von r24
+# (mehrere Zahlen pro Zeile, beliebiger Whitespace) muss nicht nachgebildet werden.
+
+=== Pluszeichen
+--- stdin
++8
+-0
+--- stdout
+8
+0
+
+=== letzte Zeile ohne Zeilenumbruch
+stdin-no-newline: yes
+--- stdin
+1
+2
+--- stdout
+1
+2
+
+=== EOF statt Zahl (muss terminieren)
+exit: any
+timeout: 5
+r24: skip – r24 liest dann 0, die genaue Reaktion ist nicht festgelegt
+--- stdin
+1

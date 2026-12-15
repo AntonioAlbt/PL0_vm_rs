@@ -1,0 +1,18 @@
+description: Zahlen einlesen bis 0 (Eingabe in lokale Prozedurvariable), Anzahl und Summe ausgeben.
+
+=== mehrere Zahlen
+--- stdin
+5
+-3
+10
+0
+--- stdout
+3
+12
+
+=== sofort 0
+--- stdin
+0
+--- stdout
+0
+0

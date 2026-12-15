@@ -1,0 +1,23 @@
+description: Rekursive Fibonacci-Zahlen fib(0..15) und fib(Eingabe); lokale Variablen je Aktivierung.
+
+=== fib(20)
+--- stdin
+20
+--- stdout
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+55
+89
+144
+233
+377
+610
+6765

@@ -1,0 +1,9 @@
+// Division durch 0: die Original-VM bricht mit SIGFPE ab. Erwartet wird nur, dass die
+// VM mit Fehler endet und die Ausgaben davor erhalten bleiben.
+var a;
+begin
+  !1;
+  a := 0;
+  !5 / a;
+  !2
+end.

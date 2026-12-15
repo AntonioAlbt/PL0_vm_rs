@@ -1,0 +1,2 @@
+; Nur die Prozeduranzahl, keine Architekturbytes.
+header 0x01 0x00

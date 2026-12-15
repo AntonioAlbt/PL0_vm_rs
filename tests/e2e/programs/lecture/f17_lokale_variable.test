@@ -1,0 +1,16 @@
+description: Folie 17 – Prozedur mit lokaler Variable (PushAdrVarLocal/PushValVarLocal).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 17
+
+=== run
+--- stdin
+5
+11
+--- stdout
+11
+
+=== run 2
+--- stdin
+11
+5
+--- stdout
+11

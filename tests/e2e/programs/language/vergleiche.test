@@ -1,0 +1,31 @@
+description: Alle sechs Vergleichsoperatoren (=, #, <, >, <=, >=) für kleiner/gleich/größer und negative Werte.
+
+=== run
+--- stdout
+0
+1
+1
+0
+1
+0
+--
+1
+0
+0
+0
+1
+1
+--
+0
+1
+0
+1
+0
+1
+--
+0
+1
+1
+0
+1
+0

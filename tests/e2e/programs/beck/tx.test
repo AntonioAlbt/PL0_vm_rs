@@ -1,0 +1,14 @@
+# Original-Testprogramm von Prof. Beck.
+description: Main ohne Variablen ruft Prozedur mit lokaler Zählvariable und while-Schleife auf.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/tx.pl0
+compile: tx.compat.pl0 (`!I` -> `!i`, Bezeichner sind im Beleg-Compiler case-sensitiv, im Original nicht)
+
+=== run
+--- stdout
+1
+2
+3
+4
+5
+6
+7

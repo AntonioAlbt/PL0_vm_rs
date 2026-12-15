@@ -1,0 +1,54 @@
+# Original-Testprogramm von Prof. Beck, auch Folie "Code-Beispiele 1" im Praktikum.
+# Eingaben werden von der VM NICHT als Prompt/Echo ausgegeben, nur die Strings des Programms.
+description: Min/Max zweier Zahlen und Zählschleife – String-Ausgabe, zwei Prozeduren, while.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/t3.pl0
+
+=== 10 15 (Beispiel aus dem Praktikum)
+--- stdin
+10
+15
+--- stdout
+Eingabe einer Zahl:
+Eingabe einer Zahl:
+Min:
+10
+Max:
+15
+Ausgabe der Zahlen von Min bis Max:
+10
+11
+12
+13
+14
+15
+
+=== vertauscht
+--- stdin
+2
+-1
+--- stdout
+Eingabe einer Zahl:
+Eingabe einer Zahl:
+Min:
+-1
+Max:
+2
+Ausgabe der Zahlen von Min bis Max:
+-1
+0
+1
+2
+
+=== gleich
+--- stdin
+3
+3
+--- stdout
+Eingabe einer Zahl:
+Eingabe einer Zahl:
+Min:
+3
+Max:
+3
+Ausgabe der Zahlen von Min bis Max:
+3

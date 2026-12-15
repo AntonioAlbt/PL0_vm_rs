@@ -1,0 +1,24 @@
+# Original-Testprogramm von Prof. Beck, auch Folie "Code-Beispiele 2" im Praktikum.
+description: Fakultät iterativ – while-Schleife mit Multiplikation, mehrere Ausgaben pro Durchlauf.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/t6.pl0
+compile: t6.compat.pl0 (nur `a-1` -> `a - 1`, Lexer-Eigenheit des Beleg-Compilers)
+
+=== a=5
+--- stdin
+5
+--- stdout
+4
+5
+3
+20
+2
+60
+1
+120
+0
+120
+
+=== a=0 (Schleife läuft nie)
+--- stdin
+0
+--- stdout

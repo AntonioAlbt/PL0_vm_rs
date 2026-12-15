@@ -1,0 +1,36 @@
+# Original-Testprogramm von Prof. Beck (identisch mit t5.pl0, eigener Name auf dem Server).
+description: Fakultät rekursiv – Prozedur mit lokalen Variablen ruft sich selbst auf, Main-Variablen werden aus der Prozedur verändert.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/fakultRecursiv.pl0
+compile: fakultRecursiv.compat.pl0 (nur `a-1` -> `a - 1`, Lexer-Eigenheit des Beleg-Compilers)
+
+=== a=5
+--- stdin
+5
+--- stdout
+4
+3
+2
+1
+2
+6
+24
+120
+120
+
+=== a=1 (keine Rekursion)
+--- stdin
+1
+--- stdout
+0
+1
+1
+
+=== a=3
+--- stdin
+3
+--- stdout
+2
+1
+2
+6
+6

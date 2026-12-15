@@ -1,0 +1,29 @@
+; Prozedurnummern sind unabhängig von der Reihenfolge in der Datei: main (0) steht hier
+; zuerst, Prozedur 2 vor Prozedur 1. Die Konstanten beginnen hinter der LETZTEN Prozedur.
+arch 4
+proc 0 vars 4
+  PushAdrVarMain 0
+  PushConst 0
+  StoreVal
+  Call 1
+  Call 2
+  PushValVarMain 0
+  PutVal
+  ReturnProc
+end
+proc 2 vars 0
+  PushConst 2
+  PutVal
+  ReturnProc
+end
+proc 1 vars 0
+  PushConst 1
+  PutVal
+  PushAdrVarMain 0
+  PushValVarMain 0
+  PushConst 1
+  Add
+  StoreVal
+  ReturnProc
+end
+const 5, 10, 20

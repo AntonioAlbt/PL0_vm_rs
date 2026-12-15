@@ -1,0 +1,5 @@
+; Architekturbytes 0x0300 – weder 2, 4 noch 8.
+arch 3
+proc 0 vars 0
+  ReturnProc
+end

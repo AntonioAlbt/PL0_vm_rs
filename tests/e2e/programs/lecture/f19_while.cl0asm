@@ -1,0 +1,21 @@
+; Folie 19 "Beispiel: While-Schleife" – Rückwärtssprung Jmp FFE4 = -28
+arch 4
+proc 0 vars 4         ; 0000: EntryProc 002B,0000,0004
+  PushAdrVarMain 0    ; 0007
+  PushConst 1         ; 000A  0
+  StoreVal            ; 000D
+  PushValVarMain 0    ; 000E
+  PushConst 0         ; 0011  c
+  CmpLessThen         ; 0014
+  JmpNot 0x12         ; 0015  -> 002A
+  PushValVarMain 0    ; 0018
+  PutVal              ; 001B
+  PushAdrVarMain 0    ; 001C
+  PushValVarMain 0    ; 001F
+  PushConst 2         ; 0022  1
+  Add                 ; 0025
+  StoreVal            ; 0026
+  Jmp -28             ; 0027  -> 000E
+  ReturnProc          ; 002A
+end
+const 10, 0, 1

@@ -1,0 +1,10 @@
+description: 64-Bit-Code – Werte außerhalb von 32 Bit, Überlauf auf int64_t.
+r24: differs – r2464 gibt mit printf("%d", (int)Val) nur die unteren 32 Bit aus
+
+=== run
+--- stdout
+1099511627776
+0
+-9223372036854775808
+9000000000
+-3000000000

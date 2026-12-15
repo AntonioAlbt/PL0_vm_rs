@@ -1,0 +1,31 @@
+# Original-Testprogramm von Prof. Beck, auch Folie "Code-Beispiele 1" im Praktikum.
+description: Maximum zweier Zahlen – Prozedur ohne lokale Variablen schreibt Main-Variable, Vergleiche >= und <.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/t2.pl0
+
+=== a<b
+--- stdin
+3
+7
+--- stdout
+7
+
+=== a>b
+--- stdin
+7
+3
+--- stdout
+7
+
+=== a=b
+--- stdin
+5
+5
+--- stdout
+5
+
+=== negative Zahlen
+--- stdin
+-2
+-9
+--- stdout
+-2

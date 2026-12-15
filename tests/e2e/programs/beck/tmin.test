@@ -1,0 +1,7 @@
+# Original-Testprogramm von Prof. Beck.
+description: Minimales Programm – gibt eine Konstante aus.
+source: https://www.informatik.htw-dresden.de/~beck/Compiler/src/PL0/tmin.pl0
+
+=== run
+--- stdout
+5

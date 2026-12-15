@@ -1,0 +1,24 @@
+; JmpNot springt nur bei 0; jeder andere Wert (auch negativ, auch >1) gilt als wahr.
+arch 4
+proc 0 vars 0
+  PushConst 0         ; 0
+  JmpNot l1
+  PushConst 3
+  PutVal              ; nicht erreicht
+l1:
+  PushConst 1         ; 2
+  JmpNot l2
+  PushConst 4
+  PutVal              ; 100
+l2:
+  PushConst 2         ; -1
+  JmpNot l3
+  PushConst 5
+  PutVal              ; 200
+l3:
+  Jmp 0               ; Sprung um 0 = nächster Befehl
+  PushConst 6
+  PutVal              ; 300
+  ReturnProc
+end
+const 0, 2, -1, 999, 100, 200, 300

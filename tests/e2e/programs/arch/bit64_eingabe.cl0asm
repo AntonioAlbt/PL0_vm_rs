@@ -1,0 +1,16 @@
+; 64 Bit: Eingabe großer und negativer Zahlen.
+arch 8
+proc 0 vars 8
+  PushAdrVarMain 0
+  GetVal
+  PushValVarMain 0
+  PutVal
+  PushAdrVarMain 0
+  GetVal
+  PushValVarMain 0
+  PushConst 0
+  Mul
+  PutVal
+  ReturnProc
+end
+const 2

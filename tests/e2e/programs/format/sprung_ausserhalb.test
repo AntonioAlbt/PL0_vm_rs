@@ -1,0 +1,5 @@
+description: Sprung weit hinter das Codeende – Fehler ohne Panic.
+r24: differs – r24 liest fremden Speicher (Segfault)
+
+=== run
+exit: failure

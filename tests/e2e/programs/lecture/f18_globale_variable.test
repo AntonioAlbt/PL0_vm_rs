@@ -1,0 +1,16 @@
+description: Folie 18 – verschachtelte Prozedur q greift auf lokale Variable x der umgebenden Prozedur p zu (PushAdr/ValVarGlobal).
+source: CompilerInt_10_PL0-VirtuelleMaschine.pdf, Folie 18
+
+=== run
+--- stdin
+7
+-2
+--- stdout
+7
+
+=== run 2
+--- stdin
+-2
+7
+--- stdout
+7

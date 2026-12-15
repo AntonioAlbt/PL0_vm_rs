@@ -1,0 +1,10 @@
+description: 32-Bit-Überlauf im Zweierkomplement bei +, -, Vorzeichen und *.
+
+=== run
+--- stdout
+-2147483648
+-2147483648
+2147483647
+-2147483648
+0
+131073

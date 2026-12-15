@@ -1,0 +1,9 @@
+; Opcode 0x30 existiert nicht.
+arch 4
+proc 0 vars 0
+  PushConst 0
+  PutVal
+  raw 0x30
+  ReturnProc
+end
+const 1

@@ -1,0 +1,7 @@
+description: Unbekannter Opcode 0x30 nach einer Ausgabe – Ausgabe davor bleibt erhalten, dann Fehler.
+r24: differs – r24 überspringt unbekannte Opcodes stillschweigend (switch ohne default) und endet normal
+
+=== run
+exit: failure
+--- stdout-prefix
+1

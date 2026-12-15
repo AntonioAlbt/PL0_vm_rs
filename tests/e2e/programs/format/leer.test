@@ -1,0 +1,4 @@
+description: Leere Datei – muss mit Fehler (Exit-Code ≠ 0) abgelehnt werden, ohne Panic.
+
+=== run
+exit: failure

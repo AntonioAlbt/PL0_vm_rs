@@ -1,0 +1,23 @@
+; Pop (0x1C) verwirft den obersten Stackwert, Swap (0x1D) ersetzt eine Adresse auf dem
+; Stack durch den Wert an dieser Adresse. Beides erzeugt der Standard-Compiler nicht
+; (Swap nutzt der Beleg-Compiler für Arrays).
+arch 4
+proc 0 vars 8
+  PushConst 0         ; 11
+  PushConst 1         ; 22
+  Pop                 ; 22 weg
+  PutVal              ; -> 11
+  PushAdrVarMain 4
+  PushConst 2         ; 33
+  StoreVal            ; v1 := 33
+  PushAdrVarMain 4
+  Swap                ; Adresse von v1 -> 33
+  PutVal              ; -> 33
+  PushAdrVarMain 4
+  Swap
+  PushConst 0
+  Add
+  PutVal              ; -> 44
+  ReturnProc
+end
+const 11, 22, 33

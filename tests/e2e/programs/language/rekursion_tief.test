@@ -1,0 +1,14 @@
+description: n ineinander geschachtelte Aufrufe, Summe 0..n beim Rückweg.
+
+=== n=100
+--- stdin
+100
+--- stdout
+5050
+
+=== n=10000 (Stack muss wachsen)
+r24: differs – r24 stürzt ab (ExtendStack zählt die neue Stackgröße doppelt -> Heap-Überlauf)
+--- stdin
+10000
+--- stdout
+50005000

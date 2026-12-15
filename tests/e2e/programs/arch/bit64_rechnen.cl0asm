@@ -1,0 +1,26 @@
+; 64-Bit-Architektur (0x0800): 8-Byte-Konstanten und -Variablen (Displacement 0, 8 ...).
+arch 8
+proc 0 vars 16
+  PushAdrVarMain 8
+  PushConst 0         ; 2^40
+  StoreVal
+  PushValVarMain 8
+  PutVal              ; 1099511627776
+  PushValVarMain 8
+  PushValVarMain 8
+  Mul
+  PutVal              ; 2^80 mod 2^64 = 0
+  PushConst 1
+  PushConst 2
+  Add
+  PutVal              ; INT64_MAX + 1 = INT64_MIN
+  PushConst 3
+  PushConst 4
+  Mul
+  PutVal              ; 3000000000 * 3 = 9000000000
+  PushConst 3
+  VzMinus
+  PutVal              ; -3000000000
+  ReturnProc
+end
+const 1099511627776, 9223372036854775807, 1, 3000000000, 3

@@ -1,0 +1,12 @@
+description: Drei Verschachtelungsebenen, Zugriff auf Variablen umgebender Prozeduren, Verschattung, Geschwisteraufruf.
+
+=== run
+--- stdout
+13
+23
+3
+23
+13
+99
+5
+7

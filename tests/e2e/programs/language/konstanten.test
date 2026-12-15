@@ -1,0 +1,11 @@
+description: Konstantentabelle – gleiche und negative Werte, 32-Bit-Grenzen, Konstanten einer Prozedur.
+
+=== run
+--- stdout
+1
+4
+-5
+2147483647
+-2147483647
+101
+25
